@@ -297,12 +297,12 @@ const connLoadOpt = computed(() => {
   const pts = metrics.value?.points || []
   return {
     tooltip: { trigger: 'axis' },
-    legend: { top: 0, right: 0, textStyle: { color: axisText.value, fontSize: 11 } },
-    grid: { left: 10, right: 12, top: 34, bottom: 6, containLabel: true },
+    legend: { top: 0, left: 'center', textStyle: { color: axisText.value, fontSize: 11 } },
+    grid: { left: 10, right: 12, top: 44, bottom: 6, containLabel: true },
     xAxis: { type: 'category', boundaryGap: false, data: pts.map((p: any) => p.label), axisLabel: { color: axisText.value, fontSize: 11 }, axisLine: { lineStyle: { color: splitColor.value } } },
     yAxis: [
-      { type: 'value', name: 'TCP', axisLabel: { color: axisText.value }, splitLine: { lineStyle: { color: splitColor.value, type: 'dashed' } } },
-      { type: 'value', name: 'Load', axisLabel: { color: axisText.value }, splitLine: { show: false } },
+      { type: 'value', name: 'TCP', nameTextStyle: { color: axisText.value, fontSize: 11 }, axisLabel: { color: axisText.value }, splitLine: { lineStyle: { color: splitColor.value, type: 'dashed' } } },
+      { type: 'value', name: 'Load', nameTextStyle: { color: axisText.value, fontSize: 11 }, axisLabel: { color: axisText.value }, splitLine: { show: false } },
     ],
     series: [
       { name: 'TCP 连接', type: 'line', smooth: 0.35, showSymbol: false, lineStyle: { width: 2.3, color: '#10b981' }, itemStyle: { color: '#10b981' }, areaStyle: { color: areaGrad('#10b981') }, data: pts.map((p: any) => Math.round(p.tcp)) },

@@ -630,9 +630,9 @@ if [ -z "$CONF" ]; then
 fi
 DIR=$(dirname "$(dirname "$CONF")")
 echo "FOUND_DIR=$DIR"
-IMG=$(grep -E '^\s*image:' "$DIR/docker-compose.yml" 2>/dev/null | head -1 | sed -E 's/^\s*image:\s*//' | tr -d '"' | tr -d "'")
+IMG=$(grep -E '^[[:space:]]*image:' "$DIR/docker-compose.yml" 2>/dev/null | head -1 | sed -E 's/^[[:space:]]*image:[[:space:]]*//' | tr -d '"' | tr -d "'" || true)
 echo "FOUND_IMG=$IMG"
-grep -E '^(web_port|web_base_url|web_open_ssl|auth_key|bridge_port|tls_bridge_port)[[:space:]]*=' "$CONF" | tr -d '\r'
+grep -E '^[[:space:]]*(web_port|web_base_url|web_open_ssl|auth_key|bridge_port|tls_bridge_port)[[:space:]]*=' "$CONF" 2>/dev/null | tr -d '\r' || true
 `, shellSingleQuote(composeDir))
 
 	out, err := runSSH(cli, findScript)
