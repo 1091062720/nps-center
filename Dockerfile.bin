@@ -1,0 +1,7 @@
+FROM scratch
+ENV TZ=Asia/Shanghai
+COPY ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY nps-center /nps-center
+VOLUME /data
+EXPOSE 9080
+ENTRYPOINT ["/nps-center", "-addr=:9080", "-data=/data"]

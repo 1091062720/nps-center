@@ -1,0 +1,13 @@
+# Data & build outputs
+data/
+*.db
+*.db-wal
+*.db-shm
+master.key
+session.key
+/nps-center
+/nps-center.exe
+web/node_modules/
+web/dist/*
+!web/dist/index.html
+.DS_Store

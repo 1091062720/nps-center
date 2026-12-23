@@ -1,0 +1,18 @@
+services:
+  nps-center:
+    image: ghcr.nju.edu.cn/1091062720/nps-center:latest
+    container_name: nps-center
+    restart: unless-stopped
+    ports:
+      - "9080:9080"
+    environment:
+      - TZ=Asia/Shanghai
+      - NPS_CENTER_ADMIN_USER=admin
+      - NPS_CENTER_ADMIN_PASS=change-me-strong-password
+    volumes:
+      - ./data:/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
